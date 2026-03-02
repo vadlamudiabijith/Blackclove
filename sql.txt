@@ -1,0 +1,17 @@
+
+create table users (
+    user_id int auto_increment primary key,
+    name varchar(100) not null,
+    email varchar(100) unique not null,
+    phone varchar(15),
+    password_hash varchar(255) not null,
+    created_at datetime default current_timestamp
+);
+CREATE TABLE contacts (
+    contact_id INT AUTO_INCREMENT PRIMARY KEY,
+    name VARCHAR(100) NOT NULL,
+    email VARCHAR(100) NOT NULL,
+    subject VARCHAR(255) NOT NULL,
+    message TEXT NOT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
