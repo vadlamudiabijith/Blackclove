@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Login Page</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(to right, #A7E7E7, #E0F7FA);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            overflow: hidden;
+        }
+
+        .login-container {
+            background-color: rgba(255, 255, 255, 0.9);
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+            width: 400px;
+            text-align: center;
+            animation: fadeIn 0.8s ease-in-out;
+        }
+
+        h2 {
+            color: #00796b;
+            margin-bottom: 30px;
+            font-size: 2.5em;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1);
+        }
+
+        label {
+            display: block;
+            margin-bottom: 10px;
+            color: #26a69a;
+            font-weight: 600;
+            font-size: 1.1em;
+            text-align: left;
+        }
+
+        input[type="text"],
+        input[type="password"] {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 25px;
+            border: 1px solid #b2dfdb;
+            border-radius: 8px;
+            box-sizing: border-box;
+            transition: border-color 0.3s ease;
+            font-size: 1em;
+        }
+
+        input[type="text"]:focus,
+        input[type="password"]:focus {
+            border-color: #009688;
+            outline: none;
+            box-shadow: 0 0 8px rgba(0, 150, 136, 0.3);
+        }
+
+        input[type="submit"] {
+            background-color: #009688;
+            color: white;
+            padding: 14px 25px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            width: 100%;
+            font-size: 1.1em;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+        }
+
+        input[type="submit"]:hover {
+            background-color: #00796b;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+        }
+
+        a {
+            color: #00796b;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        a:hover {
+            color: #005b4f;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(-40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Bubbles Animation */
+        .bubbles {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+        }
+
+        .bubbles span {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.15);
+            animation: moveBubbles 5s linear infinite;
+            box-shadow: 0 0 10px rgba(255, 255, 255, 0.1);
+        }
+
+        .bubbles span:nth-child(1) {
+            width: 40px;
+            height: 40px;
+            left: 10%;
+            animation-delay: 0.5s;
+        }
+
+        .bubbles span:nth-child(2) {
+            width: 60px;
+            height: 60px;
+            left: 35%;
+            animation-delay: 2s;
+        }
+
+        .bubbles span:nth-child(3) {
+            width: 30px;
+            height: 30px;
+            left: 60%;
+            animation-delay: 1s;
+        }
+
+        .bubbles span:nth-child(4) {
+            width: 50px;
+            height: 50px;
+            left: 80%;
+            animation-delay: 3s;
+        }
+
+        .bubbles span:nth-child(5) {
+            width: 40px;
+            height: 40px;
+            left: 20%;
+            animation-delay: 0s;
+        }
+
+        .bubbles span:nth-child(6) {
+            width: 70px;
+            height: 70px;
+            left: 90%;
+            animation-delay: 4s;
+        }
+
+        .bubbles span:nth-child(7) {
+            width: 30px;
+            height: 30px;
+            left: 50%;
+            animation-delay: 1.5s;
+        }
+
+        @keyframes moveBubbles {
+            0% {
+                transform: translateY(0) scale(1);
+            }
+            100% {
+                transform: translateY(-100vh) scale(1.2);
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="login-container">
+    <h2>Login</h2>
+    <form action="home.html" onsubmit="return validateForm()">
+        <label for="email">Email:</label>
+        <input type="text" id="email" name="email" required>
+        <label for="username">Username:</label>
+        <input type="text" id="username" name="username" required>
+        <label for="password">Password:</label>
+        <input type="password" id="password" name="password" required>
+        <input type="submit" value="Login">
+    </form>
+
+    <p style="text-align:center; margin-top: 25px;">
+        <a href="register.html">Don't have an account? Register here</a>
+    </p>
+</div>
+
+<div class="bubbles">
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+</div>
+
+<script>
+    function validateForm() {
+        var email = document.getElementById("email").value;
+        if (!validateEmail(email)) {
+            alert("Please enter a valid email address");
+            return false;
+        }
+        return true;
+    }
+
+    function validateEmail(email) {
+        var re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        return re.test(email);
+    }
+</script>
+
+</body>
+</html>

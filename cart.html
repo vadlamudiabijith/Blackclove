@@ -1,0 +1,391 @@
+ <!DOCTYPE html>
+ <html lang="en">
+ <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shopping Cart</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+    integrity="sha512-9usAa10IRO0HhonpyAIVpjrylPvoDwiPUiKdWk5t3PyolY1cOd4DSE0Ga+ri4AuTroPR5aQvXU9xC6qOPnzFeg=="
+    crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <style>
+    /* Enhanced CSS for styling */
+    body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f4f4;
+    color: #333;
+    }
+ 
+
+    #header {
+    background: #fff;
+    padding: 20px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    }
+ 
+
+    #navbar li a {
+    font-weight: bold;
+    transition: color 0.3s ease;
+    }
+ 
+
+    #navbar li a:hover {
+    color: #e44d26;
+    }
+ 
+
+    #page-header {
+    background: #e44d26;
+    color: white;
+    padding: 50px 0;
+    text-align: center;
+    margin-bottom: 30px;
+    }
+ 
+
+    #cart {
+    padding: 20px;
+    }
+ 
+
+    #cart table {
+    width: 100%;
+    border-collapse: collapse;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    background: #fff;
+    }
+ 
+
+    #cart th,
+    #cart td {
+    padding: 15px;
+    text-align: center;
+    border-bottom: 1px solid #ddd;
+    }
+ 
+
+    #cart th {
+    background-color: #e44d26;
+    color: white;
+    }
+ 
+
+    .interactive-row {
+    transition: background-color 0.3s ease;
+    }
+ 
+
+    .interactive-row:hover {
+    background-color: #f9f9f9;
+    }
+ 
+
+    .remove-button {
+    cursor: pointer;
+    color: #e44d26;
+    transition: color 0.3s ease;
+    }
+ 
+
+    .remove-button:hover {
+    color: #c63e1f;
+    }
+ 
+
+    .quantity-input {
+    width: 60px;
+    text-align: center;
+    padding: 8px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    }
+ 
+
+    #cart-add {
+    display: flex;
+    justify-content: space-between;
+    padding: 20px;
+    }
+ 
+
+    #coupon,
+    #subtotal {
+    width: 48%;
+    padding: 20px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    background: #fff;
+    }
+ 
+
+    #coupon input {
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    width: 60%;
+    }
+ 
+
+    #coupon button {
+    background-color: #e44d26;
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    }
+ 
+
+    #coupon button:hover {
+    background-color: #c63e1f;
+    }
+ 
+
+    #subtotal table {
+    width: 100%;
+    }
+ 
+
+    #subtotal td {
+    padding: 10px;
+    }
+ 
+
+    #subtotal button {
+    background-color: #28a745;
+    color: white;
+    padding: 12px 24px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    }
+ 
+
+    #subtotal button:hover {
+    background-color: #218838;
+    }
+ 
+
+    .coupon-applied {
+    color: green;
+    font-weight: bold;
+    }
+ 
+
+    footer {
+    background: #333;
+    color: white;
+    padding: 30px;
+    text-align: center;
+    }
+    </style>
+ </head>
+ <body>
+ 
+
+    <section id="header">
+        <a href="home.html">
+            <img src="./images/logo.png" alt="Site Logo" style="height: 90px; padding: 1px 0px;" class="logo">
+            <span class="logo-text">Blackclove</span>
+        </a>
+        <header>
+
+            <nav>
+                <ul id="navbar">
+                    <li><a class="active" href="home.html">Home</a></li>
+                    <li><a class="active" href="shop.html">Products</a></li>
+                    <li><a class="active" href="about.html">About Us</a></li>
+                    <li><a class="active" href="contact.html">Contact</a></li>
+                    <li><a class="active" href="register.html">Sign Up</a></li>
+                    <li><a href="cart.html"><i class="far fa-shopping-bag"></i></a></li>
+                    
+                </ul>
+            </nav>
+        </header>
+
+    </section>
+
+
+    <section id="cart" class="section-p1">
+        <table width="100%">
+        <thead>
+        <tr>
+        <td>Remove</td>
+        <td>Image</td>
+        <td>Product</td>
+        <td>Price</td>
+        <td>Quantity</td>
+        <td>Subtotal</td>
+        </tr>
+        </thead>
+        <tbody>
+        <tr class="interactive-row">
+        <td><a href="#" class="remove-button"><i class="far fa-times-circle"></i></a></td>
+        <td><img src="./images/products/Screenshot (170).png" alt=""></td>
+        <td>Cat God T-Shirt</td>
+        <td>₹ 3500</td>
+        <td><input type="number" value="1" class="quantity-input"></td>
+        <td>₹ 3500</td>
+        </tr>
+        <tr class="interactive-row">
+        <td><a href="#" class="remove-button"><i class="far fa-times-circle"></i></a></td>
+        <td><img src="./images/products/Screenshot (171).png" alt=""></td>
+        <td>Tom & Jerry Blue T-Shirt</td>
+        <td>₹ 4000</td>
+        <td><input type="number" value="1" class="quantity-input"></td>
+        <td>₹ 4000</td>
+        </tr>
+        <tr class="interactive-row">
+        <td><a href="#" class="remove-button"><i class="far fa-times-circle"></i></a></td>
+        <td><img src="./images/products/Screenshot (172).png" alt=""></td>
+        <td>Itachi T-Shirt</td>
+        <td>₹ 2500</td>
+        <td><input type="number" value="1" class="quantity-input"></td>
+        <td>₹ 2500</td>
+        </tr>
+        </tbody>
+        </table>
+        </section>
+ 
+
+    <section id="cart-add" class="section-p1">
+    <div id="coupon">
+    <h3>Apply Coupon</h3>
+    <div>
+    <input type="text" id="coupon-input" placeholder="Enter Your Coupon">
+    <button class="normal" id="apply-coupon">Apply</button>
+    <p id="coupon-message"></p>
+    </div>
+    </div>
+ 
+
+    <div id="subtotal">
+    <h3>Cart Totals</h3>
+    <table>
+    <tr>
+    <td>Cart Subtotal</td>
+    <td id="cart-subtotal"><section id="cart" class="section-p1">
+    <table width="100%">
+    <thead>
+    <tr>
+    <td>Remove</td>
+    <td>Image</td>
+    <td>Product</td>
+    <td>Price</td>
+    <td>Quantity</td>
+    <td>Subtotal</td>
+    </tr>
+    </thead>
+    <tbody>
+    <tr class="interactive-row">
+    <td><a href="#" class="remove-button"><i class="far fa-times-circle"></i></a></td>
+    <td><img src="./images/products/Screenshot (170).png" alt=""></td>
+    <td>Cat God T-Shirt</td>
+    <td>₹ 3500</td>
+    <td><input type="number" value="1" class="quantity-input"></td>
+    <td>₹ 3500</td>
+    </tr>
+    <tr class="interactive-row">
+    <td><a href="#" class="remove-button"><i class="far fa-times-circle"></i></a></td>
+    <td><img src="./images/products/Screenshot (171).png" alt=""></td>
+    <td>Tom & Jerry Blue T-Shirt</td>
+    <td>₹ 4000</td>
+    <td><input type="number" value="1" class="quantity-input"></td>
+    <td>₹ 4000</td>
+    </tr>
+    <tr class="interactive-row">
+    <td><a href="#" class="remove-button"><i class="far fa-times-circle"></i></a></td>
+    <td><img src="./images/products/Screenshot (172).png" alt=""></td>
+    <td>Itachi T-Shirt</td>
+    <td>₹ 2500</td>
+    <td><input type="number" value="1" class="quantity-input"></td>
+    <td>₹ 2500</td>
+    </tr>
+    </tbody>
+    </table>
+    </section>₹ 335</td>
+    </tr>
+    <tr>
+    <td>Shipping</td>
+    <td>Free</td>
+    </tr>
+    <tr>
+    <td><strong>Total</strong></td>
+    <td id="cart-total"><strong>₹ 335</strong></td>
+    </tr>
+    </table>
+    <button class="normal" id="checkout-button">Proceed to checkout</button>
+    </div>
+    </section>
+ 
+    <footer >
+        <div class="col">
+            <img src="./images/logo.png" alt="Blackclove Logo" style="width: 150px; margin-bottom: 10px;">
+            
+            <h4>Contact</h4>
+            <div id="Luffy">
+                <i class="fas fa-map-marker-alt"></i>
+                <span>Guntur, Andhra Pradesh, India</span>
+            <p><strong>Phone:</strong> +91 1234567890</p>
+            <p><strong>Hours:</strong> 10:00 - 18:00, Mon - Sat</p>
+        </div>
+            <div class="follow">
+                <h4>Follow us</h4>
+                <div class="social-icons" style="margin-top: 15px;">
+                    <a href="#" style="margin-right: 10px; color: #3b5998;"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" style="margin-right: 10px; color: #E4405F;"><i class="fab fa-instagram"></i></a>
+                    <a href="#" style="margin-right: 10px; color: #1DA1F2;"><i class="fab fa-twitter"></i></a>
+                    <a href="#" style="margin-right: 10px; color: #BD081C;"><i class="fab fa-pinterest"></i></a>
+                    <a href="#" style="color: #FF0000;"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div> 
+        </div>
+        <div class="col">
+            <h4>About</h4>
+            <a href="#">About Us</a>
+            <a href="#">Delivery Information</a>
+            <a href="#">Privacy Policy</a>
+            <a href="#">Terms & Conditions</a>
+            <a href="#">Contact Us</a>
+        </div>
+        
+        <div class="col">
+            <h4>My Account</h4>
+            <a href="#">Sign In</a>
+            <a href="#">View Cart</a>
+            <a href="#">My Wishlist</a>
+            <a href="#">Track My Order</a>
+            <a href="#">Help</a>
+        </div>
+        <div class="col install">
+            <h4>Install App</h4>
+            <p>From App Store</p>
+            <div class="row">
+                <img src="./images/Banner/App icon/Icono de Apple Store.jpg" alt="Apple Store Icon" style="width: 120px; margin: 10px 5px; border-radius: 10px; transition: transform 0.3s, box-shadow 0.3s;" 
+                onmouseover="this.style.transform='scale(1.1)'; this.style.boxShadow='0 6px 10px rgba(0, 0, 0, 0.3)';" 
+                onmouseout="this.style.transform='scale(1)'; this.style.boxShadow='none';">
+            </div>
+            <p>Secured Payment Gateways</p>
+            <img src="./images/pay/pay.png" alt="">
+        </div>
+            </footer>
+            <div class="footer-bottom" style="text-align: center; background-color: #000000; padding: 10px 0; font-size: 0.9em; color: #555;">
+                <p>Designed by <strong>Blackclove</strong></p>
+            <div class="copyright" style="text-align: center; background-color: #000000; padding: 10px 0; font-size: 0.9em; color: #555; border-top: 1px solid #ddd;">
+                <p>© 2025 Blackclove. All rights reserved.</p>
+                <div class="go-top">
+                    <i class="fas fa-chevron-up" style="font-size: 1.5em; color: #fff; background-color: #ff6f91; padding: 10px; border-radius: 50%; cursor: pointer; transition: transform 0.3s, box-shadow 0.3s;"
+                        onmouseover="this.style.transform='scale(1.2)'; this.style.boxShadow='0 6px 10px rgba(0, 0, 0, 0.3)';" 
+                        onmouseout="this.style.transform='scale(1)'; this.style.boxShadow='none';" style="position: absolute; right: 20px; bottom: 20px;"></i>
+                    </i>
+                </div>
+            </div>
+        
+            
+        
+            <script src="script.js"></script>
+        </div>
+        </body>
+        </html>
